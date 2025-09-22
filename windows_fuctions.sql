@@ -1,0 +1,38 @@
+CREATE TABLE emp1 (
+    emp_id INT PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    hourly_pay DECIMAL(10, 2),
+    job_title VARCHAR(50)
+);
+
+INSERT INTO emp1 (emp_id, first_name, last_name, hourly_pay, job_title) VALUES
+(1, 'John', 'Doe', 20.50, 'Software Engineer'),
+(2, 'Jane', 'Smith', 18.75, 'Data Analyst'),
+(3, 'Michael', 'Johnson', 22.00, 'Project Manager'),
+(4, 'Sarah', 'Williams', 19.25, 'HR Specialist'),
+(5, 'Robert', 'Brown', 23.75, 'Marketing Manager');
+
+SELECT EMP_ID,FIRST_NAME,LAST_NAME,HOURLY_PAY,
+row_number
+()OVER (ORDER BY HOURLY_PAY DESC) AS ROWNUM
+FROM EMP1 ;
+
+SELECT EMP_ID,FIRST_NAME,LAST_NAME,HOURLY_PAY,
+RANK
+()OVER (ORDER BY HOURLY_PAY DESC) AS RANKNUM
+FROM EMP1 ;
+
+SELECT EMP_ID,FIRST_NAME,LAST_NAME,HOURLY_PAY,
+DENSE_RANK
+()OVER (ORDER BY HOURLY_PAY DESC) AS DENSENUM
+FROM EMP1 ;
+
+SELECT EMP_ID,FIRST_NAME,LAST_NAME,HOURLY_PAY,
+LEAD(HOURLY_PAY,1) OVER(ORDER BY HOURLY_PAY DESC) AS NEXTHOUR
+FROM EMP1;
+
+SELECT EMP_ID,FIRST_NAME,LAST_NAME,HOURLY_PAY,
+LAG(HOURLY_PAY,1) OVER(ORDER BY HOURLY_PAY DESC) AS NEXTHOUR
+FROM EMP1;
+

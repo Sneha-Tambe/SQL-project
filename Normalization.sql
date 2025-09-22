@@ -1,0 +1,5 @@
+-- Noralization is the process of organizing the data in the database
+-- Normalization is used to minimize the redundancy from the relation or set of relations.
+-- It is also used to eliminate undesirable characteristics like insertion,update,and deletion anomalies.
+-- Noralization divides the larger table into smaller and links them using relationships.
+-- The normal form is used to reduce redundancy from the database table.

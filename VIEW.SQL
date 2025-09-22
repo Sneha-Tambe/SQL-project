@@ -1,0 +1,68 @@
+CREATE TABLE PRODUCT1(
+    PRID INT,
+    PNAME VARCHAR(50),
+    PCAT VARCHAR(30),
+    PPRICE INT
+);
+
+INSERT INTO PRODUCT1(PRID, PNAME, PCAT, PPRICE)
+VALUES (1011, 'REGISTER', 'STATIONARY', 60),
+       (1012, 'PEN', 'STATIONARY', 20),
+       (1013, 'BASKETBALL', 'SPORTS', 600),
+       (1014, 'BASEBALL', 'SPORTS', 900),
+       (1015, 'TOY TRAIN', 'TOYS', 250),
+       (1016, 'LAPTOP', 'ELECTRONICS', 15000),
+       (1017, 'MO7BILE', 'ELECTRONICS', 5000);
+       
+       SELECT * FROM PRODUCT1;
+       
+       DELIMITER //
+       CREATE PROCEDURE ITEMS(
+       IN PCAT VARCHAR(20)
+       )
+       BEGIN 
+       SELECT * FROM PRODUCT1
+       WHERE PCAT=PCAT1;
+       END//
+       DELIMITER ;
+       
+       CALL ITEMS('TOYS');
+       
+       DELIMITER //
+       CREATE PROCEDURE DITEM(
+       IN PRID INT
+       )
+       BEGIN 
+       DELETE FROM PRODUCT1
+       WHERE PRID=PRID1;
+       END//
+       DELIMITER ;
+       
+       CALL DITEM('1011');
+	
+    DELIMITER //
+	CREATE PROCEDURE Item8(
+    IN PCAT1 VARCHAR(20))
+	BEGIN 
+    SELECT * FROM product1
+    WHERE PCAT = PCAT1;
+    END //
+    DELIMITER ;
+
+ DELIMITER //
+	CREATE PROCEDURE UPDATE1(
+    IN PRODUCTID INT,
+    IN NEWPRICE INT
+    )
+	BEGIN 
+    UPDATE product1
+    SET PPRICE=NEWPRICE
+    WHERE PRID=PRODUCTID;
+    END //
+    DELIMITER ;
+    
+    CALL UPDATE1(1013,700);
+    
+    SELECT * FROM PRODUCT1;
+    
+    
